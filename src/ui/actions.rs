@@ -47,8 +47,11 @@ impl App {
             if r.grid_fixed || rb.is_none() {
                 meta.saved_grid = r.grid;
             }
-            meta.saved_cues = r.cues;
-            meta.saved_cue_point = r.cue_point;
+            // An export's cues always come from the stick.
+            if rb.is_none() {
+                meta.saved_cues = r.cues;
+                meta.saved_cue_point = r.cue_point;
+            }
         }
         let tx = self.load_tx.clone();
         let ctx = self.ctx.clone();

@@ -224,7 +224,7 @@ recording_dir = "/home/deck/Music/CDeckJ Recordings"
 
 `[controller]` holds the controller profile choice and your own bindings; see [Other controllers](#other-controllers).
 
-Cues, BPM fixes, tags and analysis are saved in `~/.local/share/cdeckj/`.
+Cues, BPM fixes, tags and analysis are saved in `~/.local/share/cdeckj/`. Tracks from a rekordbox stick always load the stick's cues, and cue changes to them are not saved.
 
 ### Command line
 

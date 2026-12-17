@@ -144,6 +144,10 @@ impl App {
             if !dv.loaded || dv.track_gen != self.decks[d].generation {
                 continue;
             }
+            // A stick's cues are never overridden, so edits to its tracks aren't saved.
+            if self.decks[d].lib.as_ref().is_some_and(|l| l.rb.is_some()) {
+                continue;
+            }
             let mut memory: Vec<i64> = dv.memory.iter().flatten().map(|m| *m as i64).collect();
             memory.sort_unstable();
             let snap = CueSnapshot { path: track.path.clone(), hot: dv.hot, memory, cue: dv.cue as i64 };
